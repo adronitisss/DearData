@@ -1,95 +1,63 @@
-String[] messages = {"Haha... hi there :) You might want to click on the screen", "Ok so you must've figured out the fact that this is for the Dear Data Project already. My project is about my favourite artist!! My friends say I listen to Tame Impala too much.. so lets find out if I really do listen to him that much :/"};
+  AsciiImage currentsArt;
+Scrollbar scrollbar;
+MusicData listeningData;
+SheetMusic dearDataMusic;
 
-String warning = "Warning: none of the following contents are musically accurate. This has been made for fun and hopefully won't be viewed as something sacrilegious.. Please click to continue.";
+float totalHeight = 2400; //3 sections
 
-int stage = 0;     // 0 = 1st text, 1 = 2nd text, 2 = flash warning, 3 = stave
-float x;           // x position of text
-
-//adding images
-PImage clef;
-PImage semib;
-
-//will only be executed once
 void setup() {
-  size(800, 300);
-  textSize(32);
-  x = width;       // start just off the right edge
-
-  //initialising images
-  clef = loadImage("bass_clef-removebg-preview.png");
-  semib = loadImage("sb-removebg-preview.png");
-  ;
+  size(800, 800);
+  
+  //load notepad file data
+  listeningData = new MusicData("listening_data.txt");
+  
+  //ASCII album cover
+  currentsArt = new AsciiImage("currents.jpg", 0, 0, width, 800, 6);
+  
+  //sheet music
+  dearDataMusic = new SheetMusic(800, listeningData); 
+  
+  //right-edge scrollbar
+  scrollbar = new Scrollbar(totalHeight);
 }
 
-//will loop 60x a second when code is executed
 void draw() {
-  background(255);
-
-  if (stage < 2) {
-    // scrolling text (stage 0 or 1)
-    fill(0);
-    text(messages[stage], x, height/2);
-
-    x -= 3;
-
-    // looping text
-    if (x < -textWidth(messages[stage])) {
-      x = width;
-    }
-  } else if (stage == 2) {
-    // stage 2: flashing warning
-    // frameCount/30 changes every 1/2 sec, 30 frames on & off
-    if ((frameCount / 30) % 2 == 0) {
-      pushStyle(); // saves current style setting
-
-      // warning message triangle w/ "!"
-      fill(255, 0, 0);
-      noStroke();
-      triangle(400, 15, 365, 75, 435, 75);
-      fill(255);
-      textAlign(CENTER, CENTER);
-      textSize(30);
-      text("!", 400, 55);
-
-      // warning message (wrapped inside a box)
-      fill(255, 0, 0);
-      textSize(26);
-      text(warning, 50, 90, 700, 190);
-
-      popStyle(); // restores prior settings
-    }
-  } else {
-    // stage 3: draw the stave
-    stroke(0);
-    strokeWeight(1.5);
-    for (int i = 0; i < 5; i++) {
-      float y1 = 60 + i * 37;
-      line(40, y1, 760, y1);
-    }
-    image(clef, 50, 60, clef.width * 0.3, clef.height * 0.3);
-
-    {
-      // stage 3: sb
-      pushStyle();
-      imageMode(CENTER);   // x&y in centre
-
-      float lineGap = 37;       // matches stave spacing
-      float bottomLine = 208;   // y of the bottom stave line
-
-      for (int n = 0; n < 10; n++) {
-        float x2 = 200 + n * 54;
-        float y2 = bottomLine - n * (lineGap / 2);
-        image(semib, x2, y2, semib.width * 0.15, semib.height * 0.15);
-      }
-      popStyle();
-    }
+  background(0);
+  
+  pushMatrix();
+  translate(0, -scrollbar.scrollY);
+  
+  //section 1
+  if (scrollbar.scrollY < 800) {
+    currentsArt.display();
   }
+  
+  //section 2
+  if (scrollbar.scrollY + height > 800 && scrollbar.scrollY < 1600) {
+    dearDataMusic.display();
+  }
+  
+  //section 3
+  if (scrollbar.scrollY + height > 1600) {
+  }
+  
+  popMatrix();
+  
+  scrollbar.display();
 }
 
+void mouseWheel(MouseEvent event) {
+  scrollbar.handleWheel(event);
+}
 
 void mousePressed() {
-  if (stage < 3) {
-    stage++;       // move to next stage
-    x = width;     // restart text from the right edge
-  }
+  scrollbar.handlePress();
+}
+
+void mouseDragged() {
+  scrollbar.handleDrag();
+}
+
+void mouseReleased() {
+  scrollbar.handleRelease();
 }
