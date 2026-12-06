@@ -1,40 +1,47 @@
 class WrappedComparison {
   float startY;
-  PImage TameImpala_wrapped;
+  PImage dpImg;
+  PImage tameImg;
 
-  WrappedComparison(float startY, String imageFilename) {
+  WrappedComparison(float startY, String dpFilename, String tameFilename) {
     this.startY = startY;
-    this.TameImpala_wrapped = loadImage(imageFilename);
+    this.dpImg = loadImage(dpFilename);
+    this.tameImg = loadImage(tameFilename);
   }
 
   void display() {
     pushStyle();
 
-    //divider between section2&3
-    stroke(255, 45);
-    strokeWeight(1);
-    line(65, startY + 20, width - 65, startY + 20);
+    //bg and divider
+    drawWrappedBackdrop(startY);
+    drawSectionDivider(startY + 20);
 
-    //spotify wrapped tame impala ss on left of canvas
-    float imgW = 320;
-    float imgH = 570;
-    float imgX = 65;
-    float imgY = startY + 115;
+    //header
+    drawWrappedHeader(
+      startY,
+      "2026 Spotify Wrapped: Top Artists",
+      "Yearly Algorithmic Summary  •  #1 vs. #3 Most Streamed Artists"
+    );
 
-    if (TameImpala_wrapped != null) {
-      imageMode(CORNER);
-      image(TameImpala_wrapped, imgX, imgY, imgW, imgH);
-    } else {
-      //placeholder if file name doesn't match
-      fill(25);
-      stroke(255, 80);
-      rect(imgX, imgY, imgW, imgH, 12);
-      fill(200);
-      noStroke();
-      textAlign(CENTER, CENTER);
-      textSize(13);
-      text("Add wrapped_screenshot.jpg\nto your sketch folder", imgX + imgW / 2, imgY + imgH / 2);
-    }
+    //2 spotify wrapped images
+    float imgW = 230;
+    float imgH = 408;
+    float gap = 46;
+    float totalW = imgW * 2 + gap;
+    float leftX = (width - totalW) / 2.0;
+    float rightX = leftX + imgW + gap;
+    float imgY = startY + 132;
+
+    //framed wrapped cards
+    drawFramedWrappedCard(
+      dpImg, leftX, imgY, imgW, imgH,
+      "#1 TOP ARTIST", color(244, 196, 92), "DPRIAN_wrapped.jpeg"
+    );
+
+    drawFramedWrappedCard(
+      tameImg, rightX, imgY, imgW, imgH,
+      "#3 TOP ARTIST", color(215, 110, 235), "TameImpala_wrapped.jpeg"
+    );
 
     popStyle();
   }
