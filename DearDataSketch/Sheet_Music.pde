@@ -1,6 +1,6 @@
 class SheetMusic {
   float startY;
-  float gap = 10; // Spacing between the 5 lines of a staff
+  float gap = 10; //spacing between the 5stave lines
   MusicData data;
 
   SheetMusic(float startY, MusicData data) {
@@ -14,7 +14,7 @@ class SheetMusic {
 
     drawHeader();
 
-    // Three grand staff systems matching the Love/Paranoia arrangement
+    //3 grand stave systems matching the Love/Paranoia arrangement
     float yTop1 = startY + 215;
     float yBot1 = yTop1 + 78;
 
@@ -28,7 +28,7 @@ class SheetMusic {
     drawSystem2(yTop2, yBot2);
     drawSystem3(yTop3, yBot3);
 
-    // Interactive day-by-day hover regions mapped across the 10 measures
+    //interactive day-by-day hover regions mapped across the 10 measures
     handleMeasureHover(yTop1, yBot1, yTop2, yBot2, yTop3, yBot3);
 
     popStyle();
@@ -61,7 +61,7 @@ class SheetMusic {
     text("Purple highlights = days with Tame Impala  |  Hover over any measure to view that day's playlist", width / 2, startY + 162);
   }
 
-  // Returns purple if that day has Tame Impala tracks, otherwise crisp white
+  //returns purple if that day has Tame Impala tracks
   color getDayColor(int dayIdx) {
     if (dayIdx >= 0 && dayIdx < data.days.size()) {
       if (data.days.get(dayIdx).tameImpalaCount() > 0) {
@@ -211,7 +211,7 @@ class SheetMusic {
     line(m8, yTop, m8, yBot + 4 * gap);
     line(m9, yTop, m9, yBot + 4 * gap);
 
-    // Double final barline
+    //double final barline
     strokeWeight(2.5);
     line(xEnd, yTop, xEnd, yBot + 4 * gap);
     strokeWeight(1.1);
@@ -304,7 +304,7 @@ class SheetMusic {
     }
   }
 
-  // Draws floating playlist card listing all songs from that day
+  //draws floating playlist card listing all songs from that day
   void drawDaySummaryCard(DayLog day, float anchorX, float anchorY) {
     textSize(12);
     float lineHeight = 17;
