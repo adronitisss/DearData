@@ -20,7 +20,7 @@ class AsciiImage {
     font = createFont("Courier New Bold", fontSize);
   }
 
-  //draw the ASCII character grid onto canvas
+  //draw ASCII character grid onto canvas
   void display() {
     textFont(font);
     textSize(fontSize);

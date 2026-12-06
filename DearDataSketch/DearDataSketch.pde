@@ -1,48 +1,53 @@
-  AsciiImage currentsArt;
+AsciiImage currentsArt;
 Scrollbar scrollbar;
 MusicData listeningData;
 SheetMusic dearDataMusic;
+WrappedComparison wrappedSection;
 
-float totalHeight = 2400; //3 sections
+float totalHeight = 2400; // Three 800px sections: ASCII (0-800), Sheet Music (800-1600), Wrapped (1600-2400)
 
 void setup() {
   size(800, 800);
-  
-  //load notepad file data
+
+  //notepad data
   listeningData = new MusicData("listening_data.txt");
-  
-  //ASCII album cover
+
+  //ASCII IMAGE
   currentsArt = new AsciiImage("currents.jpg", 0, 0, width, 800, 6);
-  
+
   //sheet music
-  dearDataMusic = new SheetMusic(800, listeningData); 
-  
-  //right-edge scrollbar
+  dearDataMusic = new SheetMusic(800, listeningData);
+
+  //wrapped ss
+  wrappedSection = new WrappedComparison(1600, "DPRIAN_wrapped.jpeg", "TameImpala_wrapped.jpeg", listeningData);
+
+  //scrollbar
   scrollbar = new Scrollbar(totalHeight);
 }
 
 void draw() {
   background(0);
-  
+
   pushMatrix();
   translate(0, -scrollbar.scrollY);
-  
+
   //section 1
   if (scrollbar.scrollY < 800) {
     currentsArt.display();
   }
-  
+
   //section 2
   if (scrollbar.scrollY + height > 800 && scrollbar.scrollY < 1600) {
     dearDataMusic.display();
   }
-  
+
   //section 3
   if (scrollbar.scrollY + height > 1600) {
+    wrappedSection.display();
   }
-  
+
   popMatrix();
-  
+
   scrollbar.display();
 }
 
