@@ -71,7 +71,7 @@ class SheetMusic {
     return color(255);
   }
 
-  // --- SYSTEM 1: Pickup + Measures 1, 2 & 3 (Days 1–3) ---
+  //day 1-3
   void drawSystem1(float yTop, float yBot) {
     float xStart = 95, xEnd = 745;
     float m1 = 230, m2 = 415, m3 = 585;
@@ -84,7 +84,7 @@ class SheetMusic {
     line(m2, yTop, m2, yBot + 4 * gap);
     line(m3, yTop, m3, yBot + 4 * gap);
 
-    // Tempo & dynamic markings
+    //tempo and dynamics
     drawNoteHead(165, yTop - 20, true, color(255));
     stroke(255);
     strokeWeight(1.4);
@@ -97,12 +97,12 @@ class SheetMusic {
     textSize(14);
     text("mf", 200, yTop + 4 * gap + 20);
 
-    // Pickup Measure
+    //pickup
     drawEighthRest(175, yTop + 1.5 * gap);
     drawEighthNoteFlag(206, yTop + 3.5 * gap, true, color(255), gap);
     drawQuarterRest(175, yBot + 2 * gap);
 
-    // Measure 1 (Day 1)
+    //day 1
     color c1 = getDayColor(0);
     drawQuarterNote(250, yTop + 3.0 * gap, true, c1, gap);
     drawQuarterNote(292, yTop + 4.5 * gap, true, c1, gap);
@@ -113,7 +113,7 @@ class SheetMusic {
     drawBassChord(250, yBot, new float[]{0, 1, 2.5}, true, c1, gap);
     drawBassChord(334, yBot, new float[]{0.5, 1.5, 3}, false, c1, gap);
 
-    // Measure 2 (Day 2)
+    //day 2
     color c2 = getDayColor(1);
     drawEighthRest(430, yTop + 1.5 * gap);
     drawQuarterNote(456, yTop + 3.5 * gap, true, c2, gap);
@@ -127,7 +127,7 @@ class SheetMusic {
     drawBassChord(430, yBot, new float[]{0, 1.5, 2.5}, false, c2, gap);
     drawBassChord(520, yBot, new float[]{0, 1, 2}, true, c2, gap);
 
-    // Measure 3 (Day 3)
+    //day 3
     color c3 = getDayColor(2);
     drawQuarterNote(605, yTop + 3.0 * gap, true, c3, gap);
     drawQuarterNote(642, yTop + 4.5 * gap, true, c3, gap);
@@ -139,7 +139,7 @@ class SheetMusic {
     drawBassChord(678, yBot, new float[]{0.5, 1.5, 3}, false, c3, gap);
   }
 
-  // --- SYSTEM 2: Measures 4, 5 & 6 (Days 4–6) ---
+  //days 4-6
   void drawSystem2(float yTop, float yBot) {
     float xStart = 65, xEnd = 745;
     float m4 = 335, m5 = 545;
@@ -157,7 +157,7 @@ class SheetMusic {
     line(m4, yTop, m4, yBot + 4 * gap);
     line(m5, yTop, m5, yBot + 4 * gap);
 
-    // Measure 4 (Day 4)
+    //day 4
     color c4 = getDayColor(3);
     drawBeamedEighths(132, yTop + 3.5 * gap, 162, yTop + 4.0 * gap, true, c4, gap);
     drawQuarterNote(192, yTop + 4.5 * gap, true, c4, gap);
@@ -169,7 +169,7 @@ class SheetMusic {
     drawBassChord(132, yBot, new float[]{0, 1, 2.5}, false, c4, gap);
     drawBassChord(236, yBot, new float[]{0.5, 1.5, 3}, false, c4, gap);
 
-    // Measure 5 (Day 5)
+    //day 5
     color c5 = getDayColor(4);
     drawEighthNoteFlag(355, yTop + 4.5 * gap, true, c5, gap);
     drawSlur(312, yTop + 5.1 * gap, 355, yTop + 5.1 * gap, 9, c5);
@@ -180,7 +180,7 @@ class SheetMusic {
     drawBassChord(355, yBot, new float[]{0, 1.5, 2.5}, false, c5, gap);
     drawBassChord(460, yBot, new float[]{0, 1, 2}, true, c5, gap);
 
-    // Measure 6 (Day 6)
+    //day 6
     color c6 = getDayColor(5);
     drawQuarterNote(568, yTop + 3.5 * gap, true, c6, gap);
     drawQuarterNote(610, yTop + 4.5 * gap, true, c6, gap);
@@ -192,7 +192,7 @@ class SheetMusic {
     drawBassChord(652, yBot, new float[]{0.5, 1.5, 3}, false, c6, gap);
   }
 
-  // --- SYSTEM 3: Measures 7, 8, 9 & 10 (Days 7–10) ---
+  //dya 7-10
   void drawSystem3(float yTop, float yBot) {
     float xStart = 65, xEnd = 745;
     float m7 = 280, m8 = 435, m9 = 590;
@@ -217,7 +217,7 @@ class SheetMusic {
     strokeWeight(1.1);
     line(xEnd - 5, yTop, xEnd - 5, yBot + 4 * gap);
 
-    // Measure 7 (Day 7)
+    //day 7
     color c7 = getDayColor(6);
     drawEighthRest(130, yTop + 1.5 * gap);
     drawQuarterNote(158, yTop + 3.5 * gap, true, c7, gap);
@@ -227,7 +227,7 @@ class SheetMusic {
     drawBassChord(130, yBot, new float[]{0, 1.5, 2.5}, false, c7, gap);
     drawBassChord(210, yBot, new float[]{0, 1, 2}, true, c7, gap);
 
-    // Measure 8 (Day 8)
+    //day 8
     color c8 = getDayColor(7);
     drawQuarterNote(300, yTop + 3.0 * gap, true, c8, gap);
     drawQuarterNote(338, yTop + 4.5 * gap, true, c8, gap);
@@ -236,7 +236,7 @@ class SheetMusic {
     drawBassChord(300, yBot, new float[]{0, 1, 2.5}, true, c8, gap);
     drawBassChord(374, yBot, new float[]{0.5, 1.5, 3}, false, c8, gap);
 
-    // Measure 9 (Day 9)
+    //day 9
     color c9 = getDayColor(8);
     float[] bx9 = {455, 480, 505, 530};
     float[] by9 = {yTop + 2.5 * gap, yTop + 2.0 * gap, yTop + 2.5 * gap, yTop + 3.0 * gap};
@@ -246,7 +246,7 @@ class SheetMusic {
     drawBassChord(455, yBot, new float[]{0, 1.5, 2.5}, false, c9, gap);
     drawBassChord(530, yBot, new float[]{0, 1, 2}, true, c9, gap);
 
-    // Measure 10 (Day 10)
+    //day 10
     color c10 = getDayColor(9);
     drawQuarterNote(610, yTop + 4.0 * gap, true, c10, gap);
     drawQuarterNote(648, yTop + 4.5 * gap, true, c10, gap);
@@ -260,7 +260,7 @@ class SheetMusic {
     drawBassChord(696, yBot, new float[]{0.5, 2, 3.5}, false, c10, gap);
   }
 
-  // --- INTERACTIVE HOVER MAPPING FOR ALL 10 DAYS ---
+  //mapping for day 1-10
   void handleMeasureHover(float yTop1, float yBot1, float yTop2, float yBot2, float yTop3, float yBot3) {
     if (data.days.size() == 0) return;
 
@@ -304,7 +304,7 @@ class SheetMusic {
     }
   }
 
-  //draws floating playlist card listing all songs from that day
+  //floating playlist card listing songs from the day
   void drawDaySummaryCard(DayLog day, float anchorX, float anchorY) {
     textSize(12);
     float lineHeight = 17;

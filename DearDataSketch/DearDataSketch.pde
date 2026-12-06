@@ -19,7 +19,7 @@ void setup() {
   dearDataMusic = new SheetMusic(800, listeningData);
 
   //wrapped ss
-  wrappedSection = new WrappedComparison(1600, "DPRIAN_wrapped.jpeg", "TameImpala_wrapped.jpeg");
+  wrappedSection = new WrappedComparison(1600, "DPRIAN_wrapped.jpeg", "TameImpala_wrapped.jpeg", listeningData);
 
   //scrollbar
   scrollbar = new Scrollbar(totalHeight);
