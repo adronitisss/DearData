@@ -43,7 +43,7 @@ void drawGrandStaff(float xStart, float xEnd, float yTop, float yBot, float gap,
   float totalBot = yBot + 4 * gap;
   strokeWeight(1.5);
   line(xStart, yTop, xStart, totalBot);
-  line(xEnd,   yTop, xEnd,   totalBot);
+  line(xEnd, yTop, xEnd, totalBot);
 
   //2 flats
   drawCurlyBrace(xStart - 5, yTop, totalBot);
@@ -72,17 +72,17 @@ void drawTimeSignature(float x, float yTop, float yBot, float gap) {
 void drawCurlyBrace(float x, float y1, float y2) {
   float mid = (y1 + y2) / 2.0;
   lineStyle(WHITE, 2.0);
-  bezier(x,     y1,  x - 12, y1 + 10,  x + 4,  mid - 10,  x - 8, mid);
-  bezier(x - 8, mid, x + 4,  mid + 10, x - 12, y2 - 10,    x,     y2);
+  bezier(x, y1, x - 12, y1 + 10, x + 4, mid - 10, x - 8, mid);
+  bezier(x - 8, mid, x + 4, mid + 10, x - 12, y2 - 10, x, y2);
 }
 
 void drawTrebleClef(float x, float yTop) {
   lineStyle(WHITE, 1.6);
   line(x + 1, yTop - 8, x - 2, yTop + 46);
   arc(x - 5, yTop + 46, 7, 7, 0, PI);
-  bezier(x + 1, yTop - 8,  x + 10, yTop - 3,  x + 9,  yTop + 12, x - 2, yTop + 20);
-  bezier(x - 2, yTop + 20, x - 12, yTop + 27, x - 9,  yTop + 40, x + 3, yTop + 38);
-  bezier(x + 3, yTop + 38, x + 11, yTop + 36, x + 9,  yTop + 24, x - 1, yTop + 25);
+  bezier(x + 1, yTop - 8, x + 10, yTop - 3, x + 9, yTop + 12, x - 2, yTop + 20);
+  bezier(x - 2, yTop + 20, x - 12, yTop + 27, x - 9, yTop + 40, x + 3, yTop + 38);
+  bezier(x + 3, yTop + 38, x + 11, yTop + 36, x + 9, yTop + 24, x - 1, yTop + 25);
 }
 
 void drawBassClef(float x, float yBot, float gap) {
@@ -92,8 +92,8 @@ void drawBassClef(float x, float yBot, float gap) {
 
   //curved body
   lineStyle(WHITE, 2.0);
-  bezier(x - 5, yBot + gap, x - 4, yBot - 2,  x + 11, yBot + 2,  x + 9, yBot + 16);
-  bezier(x + 9, yBot + 16,  x + 8, yBot + 26, x - 1,  yBot + 32, x - 7, yBot + 36);
+  bezier(x - 5, yBot + gap, x - 4, yBot - 2, x + 11, yBot + 2, x + 9, yBot + 16);
+  bezier(x + 9, yBot + 16, x + 8, yBot + 26, x - 1, yBot + 32, x - 7, yBot + 36);
 
   //2 dots
   solidStyle(WHITE);
@@ -130,7 +130,7 @@ void drawNoteHead(float x, float y, boolean filled, color col) {
 void drawLedgerLineIfNeeded(float x, float y, color col, float gap) {
   for (float staffTop : TREBLE_STAFF_TOPS) {
     boolean onOrBelowLedger = abs(y - (staffTop + 4.5 * gap)) < 2
-                           || abs(y - (staffTop + 5.0 * gap)) < 2;
+      || abs(y - (staffTop + 5.0 * gap)) < 2;
     if (onOrBelowLedger) {
       stroke(col);
       strokeWeight(1.2);
