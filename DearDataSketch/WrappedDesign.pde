@@ -20,11 +20,11 @@ void drawWrappedHeader(float startY, String title, String subtitle) {
   fill(255);
   noStroke();
   textAlign(CENTER, CENTER);
-  textSize(26);
+  textSize(28);
   text(title, width / 2.0, startY + 55);
 
   fill(180);
-  textSize(12);
+  textSize(13);
   text(subtitle, width / 2.0, startY + 84);
 }
 
@@ -33,7 +33,7 @@ void drawFramedWrappedCard(PImage img, float x, float y, float w, float h, Strin
   noStroke();
   fill(accentCol);
   textAlign(CENTER, CENTER);
-  textSize(12);
+  textSize(17);
   text(badgeLabel, x + w / 2.0, y - 14);
 
   //drop shadow behind card
@@ -74,7 +74,7 @@ void drawProjectionPanel(float panelY, int mins2025, int samplePlays, float samp
   noStroke();
   fill(175);
   textAlign(LEFT, CENTER);
-  textSize(11);
+  textSize(14.2);
   text("TAME IMPALA LISTENING PROJECTION  •  10-DAY SAMPLE × 33.7 (JAN 1 – DEC 3, 2026)", margin, panelY - 14);
 
   //card 1 - baseline stat
@@ -123,21 +123,21 @@ void drawStatCard(float x, float y, float w, float h, String tag, String bigNum,
   //label
   fill(accent);
   textAlign(LEFT, TOP);
-  textSize(10);
+  textSize(12);
   text(tag, x + 14, y + 22);
 
   //primary num
   fill(255);
-  textSize(22);
+  textSize(24);
   text(bigNum, x + 14, y + 42);
 
   //supporting lines
   fill(200);
-  textSize(11);
+  textSize(13);
   text(detail1, x + 14, y + 82);
 
   fill(145);
-  textSize(11);
+  textSize(13);
   text(detail2, x + 14, y + 104);
 }
 

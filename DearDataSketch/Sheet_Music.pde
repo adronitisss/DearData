@@ -62,7 +62,7 @@ class SheetMusic {
     fill(230);
     text("Intermediate Solo Piano Arrangement", width / 2, startY + 86);
 
-    textSize(11);
+    textSize(13);
     fill(215);
     textAlign(LEFT, TOP);
     text("Arrangement by\nAMBER MULLER", 65, startY + 120);
@@ -106,7 +106,7 @@ class SheetMusic {
       fill(165);
       noStroke();
       textAlign(LEFT, BOTTOM);
-      textSize(10);
+      textSize(13);
       text(shortDate, x1 + 6, y1 - 4);
 
       if (mouseX >= x1 && mouseX <= x2 && realMouseY >= y1 - 12 && realMouseY <= y2 + 12) {
