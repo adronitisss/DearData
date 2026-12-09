@@ -129,9 +129,7 @@ void drawNoteHead(float x, float y, boolean filled, color col) {
 //draws a ledger line when a note sits below the 5th stave line of any treble stave
 void drawLedgerLineIfNeeded(float x, float y, color col, float gap) {
   for (float staffTop : TREBLE_STAFF_TOPS) {
-    boolean onOrBelowLedger = abs(y - (staffTop + 4.5 * gap)) < 2
-      || abs(y - (staffTop + 5.0 * gap)) < 2;
-    if (onOrBelowLedger) {
+    if (abs(y - (staffTop + 5.0 * gap)) < 2) {
       stroke(col);
       strokeWeight(1.2);
       line(x - 9, staffTop + 5.0 * gap, x + 9, staffTop + 5.0 * gap);
